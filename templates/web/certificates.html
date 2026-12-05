@@ -1,0 +1,48 @@
+{% extends 'web/base.html' %}
+{% load editorial_tags %}
+
+{% block title %}{{ ui.certificates_title }} — {{ SITE_OWNER }}{% endblock %}
+
+{% block content %}
+<section class="section-block">
+    <p class="hero-kicker">{{ ui.nav_certificates }}</p>
+    <h1 class="page-title">{{ ui.certificates_title }}</h1>
+    <p class="page-intro">{{ ui.certificates_intro }}</p>
+
+    <div class="cert-grid" style="margin-top: 2rem;">
+        {% for cert in certificates %}
+        <article class="cert-item">
+            <div>
+                <div class="cert-issuer">
+                    {{ cert.issuer }}
+                    {% if cert.issue_date %} · {{ cert.issue_date|date:'Y-m' }}{% endif %}
+                </div>
+                <h2 class="cert-title">{% tr cert 'name' lang %}</h2>
+                {% tr cert 'description' lang as cert_desc %}
+                {% if cert_desc %}
+                <p class="cert-desc">{{ cert_desc }}</p>
+                {% endif %}
+            </div>
+            <div class="cert-meta">
+                <span>
+                    {% if cert.certificate_no %}
+                        {{ ui.cert_no_label }}: {{ cert.certificate_no }}
+                    {% endif %}
+                </span>
+                <span>
+                    {% if cert.certificate_file %}
+                    <a class="inline-action" href="{{ cert.certificate_file.url }}" target="_blank" rel="noopener noreferrer">
+                        {{ ui.cert_view_pdf }}
+                    </a>
+                    {% elif cert.credential_url %}
+                    <a class="inline-action" href="{{ cert.credential_url }}" target="_blank" rel="noopener noreferrer">
+                        {{ ui.cert_verify }}
+                    </a>
+                    {% endif %}
+                </span>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

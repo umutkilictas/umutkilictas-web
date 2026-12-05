@@ -1,0 +1,36 @@
+{% extends 'web/base.html' %}
+{% load editorial_tags %}
+
+{% block title %}{% tr note 'title' lang %} — {{ SITE_OWNER }}{% endblock %}
+{% block meta_description %}{% tr note 'summary' lang %}{% endblock %}
+
+{% block content %}
+<article>
+    <div class="breadcrumb">
+        <a href="{% if lang == 'en' %}{% url 'web:note_list_en' %}{% else %}{% url 'web:note_list_tr' %}{% endif %}">
+            {{ ui.nav_notes }}
+        </a>
+        <span> / {{ note_category_label }}</span>
+    </div>
+
+    {% reading_min note lang as minutes %}
+    <p class="hero-kicker">
+        {{ note.published_at|date:'Y-m-d' }} · {{ minutes }} {{ ui.min_read }}
+    </p>
+    <h1 class="page-title">{% tr note 'title' lang %}</h1>
+    <p class="page-intro">{% tr note 'summary' lang %}</p>
+
+    <hr style="border:0; border-top: 1px solid var(--rule); margin: 2rem 0;">
+
+    <div class="prose">
+        {% tr note 'body' lang as note_body %}
+        {% render_md note_body %}
+    </div>
+
+    <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule);">
+        <a class="inline-action" href="{% if lang == 'en' %}{% url 'web:note_list_en' %}{% else %}{% url 'web:note_list_tr' %}{% endif %}">
+            {{ ui.back_to_notes }}
+        </a>
+    </div>
+</article>
+{% endblock %}

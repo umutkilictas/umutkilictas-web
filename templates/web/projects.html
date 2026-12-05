@@ -1,0 +1,15 @@
+{% extends 'web/base.html' %}
+
+{% block title %}{{ ui.projects_title }} — {{ SITE_OWNER }}{% endblock %}
+
+{% block content %}
+<section class="section-block">
+    <p class="hero-kicker">{{ ui.nav_work }}</p>
+    <h1 class="page-title">{{ ui.projects_title }}</h1>
+    <p class="page-intro">{{ ui.projects_intro }}</p>
+
+    <div id="project-list-region">
+        {% include 'web/partials/_project_list.html' %}
+    </div>
+</section>
+{% endblock %}

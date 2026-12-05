@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ ui.html_lang }}" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Sayfa çizilmeden önce tema tercihi uygulanır (FOUC önlenir) -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('uk_theme');
+                if (t !== 'light' && t !== 'dark') {
+                    t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+
+    <title>{% block title %}{{ SITE_OWNER }} — {{ ui.home_title_suffix }}{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}{{ ui.home_meta_desc }}{% endblock %}">
+    <meta name="author" content="{{ SITE_OWNER }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://umutkilictas.tr{{ request.path }}">
+    <meta property="og:title" content="{% block og_title %}{{ SITE_OWNER }} — {{ ui.home_title_suffix }}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{{ ui.home_meta_desc }}{% endblock %}">
+    <meta property="og:image" content="https://umutkilictas.tr{% static 'images/og-image.png' %}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="alternate" hreflang="{{ alt_lang }}" href="https://umutkilictas.tr{{ lang_switch_url }}">
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+    <link rel="preload" href="{% static 'fonts/inter-latin-var.woff2' %}" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="{% static 'css/tokens.css' %}?v=2.0">
+    <link rel="stylesheet" href="{% static 'css/layout.css' %}?v=2.0">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}?v=2.0">
+
+    <script src="https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+    {% include 'web/includes/header.html' %}
+
+    <main class="site-main" id="mainContent">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    {% include 'web/includes/footer.html' %}
+
+    <script src="{% static 'js/site.js' %}?v=2.0"></script>
+</body>
+</html>

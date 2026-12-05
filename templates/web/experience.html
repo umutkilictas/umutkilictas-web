@@ -1,0 +1,85 @@
+{% extends 'web/base.html' %}
+{% load editorial_tags %}
+
+{% block title %}{{ ui.experience_title }} — {{ SITE_OWNER }}{% endblock %}
+
+{% block content %}
+<section class="section-block">
+    <p class="hero-kicker">{{ ui.nav_experience }}</p>
+    <h1 class="page-title">{{ profile.owner_name }}</h1>
+    <p class="page-intro">{% tr profile 'lede' lang %}</p>
+
+    {% tr profile 'about_body' lang as about_md %}
+    {% if about_md %}
+    <div class="prose" style="margin-top: 2rem;">
+        {% render_md about_md %}
+    </div>
+    {% endif %}
+</section>
+
+{% if experiences %}
+<section class="section-block">
+    <div class="section-head">
+        <h2 class="section-kicker">{{ ui.exp_section }}</h2>
+    </div>
+    <div>
+        {% for exp in experiences %}
+        <article class="ledger-item">
+            <div class="ledger-head">
+                <div>
+                    <h3 class="ledger-title">{% tr exp 'role' lang %}</h3>
+                    <div class="ledger-org">
+                        {% tr exp 'organization' lang %}
+                        {% tr exp 'location' lang as loc %}
+                        {% if loc %} · {{ loc }}{% endif %}
+                    </div>
+                </div>
+                <span class="ledger-period">
+                    {% tr exp 'period' lang %}
+                    {% if exp.is_current %} · {{ ui.current_badge }}{% endif %}
+                </span>
+            </div>
+            {% bullets_for exp lang as bullets %}
+            {% if bullets %}
+            <ul class="ledger-bullets">
+                {% for bullet in bullets %}
+                    <li>{{ bullet }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if educations %}
+<section class="section-block">
+    <div class="section-head">
+        <h2 class="section-kicker">{{ ui.edu_section }}</h2>
+    </div>
+    <div>
+        {% for edu in educations %}
+        <article class="ledger-item">
+            <div class="ledger-head">
+                <div>
+                    <h3 class="ledger-title">{% tr edu 'degree' lang %}</h3>
+                    <div class="ledger-org">
+                        {% tr edu 'institution' lang %}
+                        {% tr edu 'faculty' lang as fac %}
+                        {% if fac %} — {{ fac }}{% endif %}
+                        {% if edu.location %} · {{ edu.location }}{% endif %}
+                    </div>
+                </div>
+                <span class="ledger-period">
+                    {{ edu.period }}
+                    {% tr edu 'gpa_label' lang as gpa %}
+                    {% if gpa %} · {{ gpa }}{% endif %}
+                </span>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

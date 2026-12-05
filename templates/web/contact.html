@@ -1,0 +1,58 @@
+{% extends 'web/base.html' %}
+
+{% block title %}{{ ui.contact_title }} — {{ SITE_OWNER }}{% endblock %}
+
+{% block content %}
+<section class="section-block">
+    <p class="hero-kicker">{{ ui.nav_contact }}</p>
+    <h1 class="page-title">{{ ui.contact_title }}</h1>
+    <p class="page-intro">{{ ui.contact_intro }}</p>
+</section>
+
+<section class="section-block">
+    <div class="contact-grid">
+        <div>
+            <h2 class="section-kicker" style="margin-bottom: 1rem;">{{ ui.direct_channels }}</h2>
+            <ul class="channel-list">
+                <li>
+                    <span class="channel-label">E-posta / Email</span>
+                    <span class="channel-value">
+                        <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>
+                    </span>
+                    <div style="margin-top: 0.25rem;">
+                        <button
+                            type="button"
+                            id="copyEmailBtn"
+                            class="utility-btn"
+                            data-email="{{ CONTACT_EMAIL }}"
+                            data-default="{{ ui.copy_email }}"
+                            data-copied="{{ ui.copied_email }}"
+                        >
+                            {{ ui.copy_email }}
+                        </button>
+                    </div>
+                </li>
+                <li>
+                    <span class="channel-label">GitHub</span>
+                    <span class="channel-value">
+                        <a href="{{ GITHUB_URL }}" target="_blank" rel="noopener noreferrer">{{ GITHUB_URL }}</a>
+                    </span>
+                </li>
+                <li>
+                    <span class="channel-label">LinkedIn</span>
+                    <span class="channel-value">
+                        <a href="{{ LINKEDIN_URL }}" target="_blank" rel="noopener noreferrer">{{ LINKEDIN_URL }}</a>
+                    </span>
+                </li>
+            </ul>
+        </div>
+
+        <div>
+            <h2 class="section-kicker" style="margin-bottom: 1rem;">{{ ui.send_message_title }}</h2>
+            <div id="contact-form-region">
+                {% include 'web/partials/_contact_form.html' %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

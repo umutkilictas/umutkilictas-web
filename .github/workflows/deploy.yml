@@ -1,0 +1,92 @@
+name: CI/CD — Test ve Cenuta Dağıtım
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  # ------------------------------------------------------------------
+  # 1. Aşama (CI): Kod, migrasyon ve test doğrulaması
+  # ------------------------------------------------------------------
+  ci:
+    name: Django Check & Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu çek
+        uses: actions/checkout@v4
+
+      - name: Python 3.11 kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Bağımlılıkları yükle
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Django sistem kontrolü
+        run: python manage.py check
+
+      - name: Eksik migrasyon kontrolü
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Birim ve HTMX testlerini çalıştır
+        run: python manage.py test web
+
+  # ------------------------------------------------------------------
+  # 2. Aşama (CD): Yalnızca main push/manuel tetiklemede Cenuta FTP
+  # ------------------------------------------------------------------
+  deploy:
+    name: Deploy to Cenuta
+    needs: ci
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu çek
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Python 3.11 kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Bağımlılıkları yükle
+        run: pip install -r requirements.txt
+
+      - name: Statik dosyaları derle (collectstatic)
+        run: python manage.py collectstatic --noinput
+
+      - name: Passenger WSGI yeniden başlatma işaretçisini güncelle
+        run: |
+          mkdir -p tmp
+          echo "$(date +%s)" > tmp/restart.txt
+
+      - name: Cenuta sunucusuna FTP ile gönder
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.venv/**
+            **/.env
+            **/db.sqlite3
+            **/media/**
+            **/passenger_wsgi.py
+            **/.htaccess
+            **/__pycache__/**
+            README.md

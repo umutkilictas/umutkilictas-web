@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <style>
+    text {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 700;
+      font-size: 50px;
+      fill: #1A1917;
+    }
+    .dot {
+      fill: #8B2635;
+    }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #EFECE6; }
+      .dot { fill: #D96B78; }
+    }
+  </style>
+  <text x="10" y="47">u<tspan class="dot">.</tspan></text>
+</svg>

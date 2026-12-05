@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Sanal Ortam
+.venv/
+venv/
+ENV/
+
+# Ortam Değişkenleri ve Veritabanı
+.env
+*.sqlite3
+db.sqlite3
+
+# Derlenen Statik ve Medya Dosyaları
+staticfiles/
+media/
+tmp/
+
+# IDE & İşletim Sistemi
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+Desktop.ini
+.DS_Store

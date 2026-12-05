@@ -1,0 +1,15 @@
+{% extends 'web/base.html' %}
+
+{% block title %}{{ ui.notes_title }} — {{ SITE_OWNER }}{% endblock %}
+
+{% block content %}
+<section class="section-block">
+    <p class="hero-kicker">{{ ui.nav_notes }}</p>
+    <h1 class="page-title">{{ ui.notes_title }}</h1>
+    <p class="page-intro">{{ ui.notes_intro }}</p>
+
+    <div id="note-list-region">
+        {% include 'web/partials/_note_list.html' %}
+    </div>
+</section>
+{% endblock %}

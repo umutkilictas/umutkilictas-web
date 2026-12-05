@@ -1,0 +1,132 @@
+{% extends 'web/base.html' %}
+{% load editorial_tags %}
+
+{% block title %}{{ profile.owner_name }} — {{ ui.home_title_suffix }}{% endblock %}
+{% block meta_description %}{{ ui.home_meta_desc }}{% endblock %}
+
+{% block content %}
+<section class="section-block">
+    <p class="hero-kicker">{% tr profile 'role' lang %} · {% tr profile 'location' lang %}</p>
+    <h1 class="hero-title">{% tr profile 'headline' lang %}</h1>
+    <p class="hero-lede">{% tr profile 'lede' lang %}</p>
+    {% if profile.show_availability %}
+        <div class="availability-note">
+            <span class="availability-dot" aria-hidden="true"></span>
+            <span>{% tr profile 'availability' lang %}</span>
+        </div>
+    {% endif %}
+</section>
+
+{% if lead_project or secondary_projects %}
+<section class="section-block">
+    <div class="section-head">
+        <h2 class="section-kicker">{{ ui.home_work_kicker }}</h2>
+        <a class="section-link" href="{% if lang == 'en' %}{% url 'web:project_list_en' %}{% else %}{% url 'web:project_list_tr' %}{% endif %}">
+            {{ ui.home_all_projects }}
+        </a>
+    </div>
+
+    {% if lead_project %}
+    <article class="case-split">
+        <div>
+            <div class="case-tag">{% tr lead_project 'tag' lang %} · {{ lead_project.year }}</div>
+            <h3 class="case-title">
+                <a href="{% project_url lead_project lang %}">{% tr lead_project 'title' lang %}</a>
+            </h3>
+            <p class="case-summary">{% tr lead_project 'summary' lang %}</p>
+
+            {% metrics_for lead_project lang as lead_metrics %}
+            {% if lead_metrics %}
+            <div class="metrics-inline">
+                {% for label, value in lead_metrics %}
+                    <span><strong>{{ value }}</strong> ({{ label }})</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <a class="inline-action" href="{% project_url lead_project lang %}">{{ ui.read_case_study }}</a>
+        </div>
+        <div>
+            {% if lead_project.diagram_type != 'none' %}
+                {% include 'web/includes/diagrams.html' with diagram_type=lead_project.diagram_type lang=lang %}
+            {% elif lead_project.cover_image %}
+                <img src="{{ lead_project.cover_image.url }}" alt="{% tr lead_project 'title' lang %}">
+            {% endif %}
+        </div>
+    </article>
+    {% endif %}
+
+    {% if secondary_projects %}
+    <div class="project-ledger">
+        {% for project in secondary_projects %}
+        <article class="project-row">
+            <div class="project-meta">{{ project.year }} · {% tr project 'tag' lang %}</div>
+            <div>
+                <h3 class="project-row-title">
+                    <a href="{% project_url project lang %}">{% tr project 'title' lang %}</a>
+                </h3>
+                <p class="project-row-summary">{% tr project 'summary' lang %}</p>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% endif %}
+</section>
+{% endif %}
+
+{% if recent_notes %}
+<section class="section-block">
+    <div class="section-head">
+        <h2 class="section-kicker">{{ ui.home_notes_kicker }}</h2>
+        <a class="section-link" href="{% if lang == 'en' %}{% url 'web:note_list_en' %}{% else %}{% url 'web:note_list_tr' %}{% endif %}">
+            {{ ui.home_all_notes }}
+        </a>
+    </div>
+    <div class="notes-ledger">
+        {% for note in recent_notes %}
+        <article class="note-row">
+            <time class="note-date" datetime="{{ note.published_at|date:'Y-m-d' }}">{{ note.published_at|date:'Y-m-d' }}</time>
+            <div>
+                <h3 class="note-row-title">
+                    <a href="{% note_url note lang %}">{% tr note 'title' lang %}</a>
+                </h3>
+                <p class="note-row-summary">{% tr note 'summary' lang %}</p>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if experiences %}
+<section class="section-block">
+    <div class="section-head">
+        <h2 class="section-kicker">{{ ui.home_exp_kicker }}</h2>
+        <a class="section-link" href="{% if lang == 'en' %}{% url 'web:experience_en' %}{% else %}{% url 'web:experience_tr' %}{% endif %}">
+            {{ ui.home_all_exp }}
+        </a>
+    </div>
+    <div>
+        {% for exp in experiences %}
+        <div class="ledger-item">
+            <div class="ledger-head">
+                <div>
+                    <h3 class="ledger-title">{% tr exp 'role' lang %}</h3>
+                    <div class="ledger-org">{% tr exp 'organization' lang %} · {% tr exp 'location' lang %}</div>
+                </div>
+                <span class="ledger-period">{% tr exp 'period' lang %}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="section-block">
+    <p class="section-kicker">{{ ui.home_contact_kicker }}</p>
+    <p class="case-title" style="margin-top: 0.65rem;">{{ ui.home_contact_heading }}</p>
+    <a class="inline-action" href="{% if lang == 'en' %}{% url 'web:contact_en' %}{% else %}{% url 'web:contact_tr' %}{% endif %}">
+        {{ ui.home_contact_cta }}
+    </a>
+</section>
+{% endblock %}

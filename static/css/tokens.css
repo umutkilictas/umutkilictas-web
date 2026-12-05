@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Editorial Design Tokens — umutkilictas.tr v2
+   Light Paper (#FAF9F6) & Warm Charcoal Dark (#161513)
+   ========================================================================== */
+
+@font-face {
+    font-family: 'Inter Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url('../fonts/inter-latin-ext-var.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'Inter Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url('../fonts/inter-latin-var.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root,
+[data-theme="light"] {
+    --bg: #FAF9F6;
+    --bg-subtle: #F2EFE9;
+    --bg-code: #F1EDE4;
+    --ink: #1A1917;
+    --ink-soft: #3D3A34;
+    --ink-muted: #6B675E;
+    --rule: #E5E1D8;
+    --rule-strong: #C9C3B8;
+    --accent: #8B2635;
+    --accent-soft: rgba(139, 38, 53, 0.08);
+    --accent-ink: #FFFFFF;
+    --status-ok: #2B5E42;
+    --status-ok-bg: rgba(43, 94, 66, 0.09);
+    --status-err: #9B2226;
+    --status-err-bg: rgba(155, 34, 38, 0.08);
+}
+
+[data-theme="dark"] {
+    --bg: #161513;
+    --bg-subtle: #1F1D1A;
+    --bg-code: #211F1B;
+    --ink: #EFECE6;
+    --ink-soft: #CFC9BD;
+    --ink-muted: #989186;
+    --rule: #2D2A25;
+    --rule-strong: #433E37;
+    --accent: #D96B78;
+    --accent-soft: rgba(217, 107, 120, 0.12);
+    --accent-ink: #161513;
+    --status-ok: #78B890;
+    --status-ok-bg: rgba(120, 184, 144, 0.12);
+    --status-err: #E07A7E;
+    --status-err-bg: rgba(224, 122, 126, 0.12);
+}
+
+:root {
+    --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+    --font-mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+
+    --measure: 760px;
+    --radius-sm: 4px;
+    --transition-fast: 150ms ease;
+}

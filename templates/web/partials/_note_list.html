@@ -1,0 +1,46 @@
+{% load editorial_tags %}
+
+<div class="filter-bar" role="navigation" aria-label="Note category filter">
+    <a
+        class="filter-tab {% if not selected_cat %}is-active{% endif %}"
+        href="{% if lang == 'en' %}{% url 'web:note_list_en' %}{% else %}{% url 'web:note_list_tr' %}{% endif %}"
+        hx-get="{% if lang == 'en' %}{% url 'web:note_list_en' %}{% else %}{% url 'web:note_list_tr' %}{% endif %}"
+        hx-target="#note-list-region"
+        hx-push-url="true"
+    >
+        {{ ui.filter_all }}
+    </a>
+    {% for key, label in categories %}
+    <a
+        class="filter-tab {% if selected_cat == key %}is-active{% endif %}"
+        href="?cat={{ key }}"
+        hx-get="?cat={{ key }}"
+        hx-target="#note-list-region"
+        hx-push-url="true"
+    >
+        {{ label }}
+    </a>
+    {% endfor %}
+</div>
+
+{% if notes %}
+<div class="notes-ledger" style="border-top: 0;">
+    {% for note in notes %}
+    <article class="note-row">
+        <time class="note-date" datetime="{{ note.published_at|date:'Y-m-d' }}">{{ note.published_at|date:'Y-m-d' }}</time>
+        <div>
+            <h2 class="note-row-title">
+                <a href="{% note_url note lang %}">{% tr note 'title' lang %}</a>
+            </h2>
+            <p class="note-row-summary">{% tr note 'summary' lang %}</p>
+            <div class="note-row-meta">
+                {% reading_min note lang as minutes %}
+                <span>{{ note.get_category_display }} · {{ minutes }} {{ ui.min_read }}</span>
+            </div>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<p class="empty-state">{{ ui.notes_empty }}</p>
+{% endif %}

@@ -1,0 +1,54 @@
+{% load editorial_tags %}
+
+<div class="filter-bar" role="navigation" aria-label="Category filter">
+    <a
+        class="filter-tab {% if not selected_cat %}is-active{% endif %}"
+        href="{% if lang == 'en' %}{% url 'web:project_list_en' %}{% else %}{% url 'web:project_list_tr' %}{% endif %}"
+        hx-get="{% if lang == 'en' %}{% url 'web:project_list_en' %}{% else %}{% url 'web:project_list_tr' %}{% endif %}"
+        hx-target="#project-list-region"
+        hx-push-url="true"
+    >
+        {{ ui.filter_all }}
+    </a>
+    {% for key, label in categories %}
+    <a
+        class="filter-tab {% if selected_cat == key %}is-active{% endif %}"
+        href="?cat={{ key }}"
+        hx-get="?cat={{ key }}"
+        hx-target="#project-list-region"
+        hx-push-url="true"
+    >
+        {{ label }}
+    </a>
+    {% endfor %}
+</div>
+
+{% if projects %}
+<div class="project-ledger" style="margin-top: 0; border-top: 0;">
+    {% for project in projects %}
+    <article class="project-row">
+        <div class="project-meta">
+            {{ project.year }}<br>
+            {% tr project 'tag' lang %}
+        </div>
+        <div>
+            <h2 class="project-row-title">
+                <a href="{% project_url project lang %}">{% tr project 'title' lang %}</a>
+            </h2>
+            <p class="project-row-summary">{% tr project 'summary' lang %}</p>
+            {% metrics_for project lang as proj_metrics %}
+            {% if proj_metrics %}
+            <div class="metrics-inline" style="margin-top: 0.65rem; margin-bottom: 0.45rem;">
+                {% for label, value in proj_metrics %}
+                    <span><strong>{{ value }}</strong> ({{ label }})</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <a class="inline-action" href="{% project_url project lang %}">{{ ui.read_case_study }}</a>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<p class="empty-state">{{ ui.projects_empty }}</p>
+{% endif %}

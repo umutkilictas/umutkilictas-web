@@ -1,0 +1,14 @@
+{% extends 'web/base.html' %}
+
+{% block title %}404 — {{ ui.err_404_title }} | {{ SITE_OWNER }}{% endblock %}
+
+{% block content %}
+<section class="section-block">
+    <p class="hero-kicker">404</p>
+    <h1 class="page-title">{{ ui.err_404_title }}</h1>
+    <p class="page-intro" style="margin-bottom: 1.5rem;">{{ ui.err_404_body }}</p>
+    <a class="inline-action" href="{% if lang == 'en' %}{% url 'web:home_en' %}{% else %}{% url 'web:home_tr' %}{% endif %}">
+        {{ ui.err_404_home }}
+    </a>
+</section>
+{% endblock %}

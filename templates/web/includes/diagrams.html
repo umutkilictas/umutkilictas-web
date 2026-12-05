@@ -1,0 +1,104 @@
+{% if diagram_type == 'gnn_bipartite' %}
+<figure class="diagram-figure">
+    <svg viewBox="0 0 360 158" width="100%" role="img" aria-label="Bipartite App-Permission Graph">
+        <rect x="1" y="1" width="358" height="156" rx="4" fill="var(--bg-subtle)" stroke="var(--rule)" />
+        <g stroke="var(--ink-muted)" stroke-opacity="0.45" stroke-width="1.2">
+            <line x1="78" y1="36" x2="222" y2="28" />
+            <line x1="78" y1="36" x2="222" y2="62" />
+            <line x1="78" y1="79" x2="222" y2="62" stroke="var(--accent)" stroke-opacity="0.95" stroke-width="1.8" />
+            <line x1="78" y1="79" x2="222" y2="96" stroke="var(--accent)" stroke-opacity="0.95" stroke-width="1.8" />
+            <line x1="78" y1="79" x2="222" y2="128" />
+            <line x1="78" y1="122" x2="222" y2="96" />
+            <line x1="78" y1="122" x2="222" y2="128" />
+        </g>
+        <g font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="var(--ink)">
+            <circle cx="78" cy="36" r="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.4" />
+            <text x="18" y="40">APK_1</text>
+            <circle cx="78" cy="79" r="10" fill="var(--accent)" />
+            <text x="18" y="83" font-weight="700" fill="var(--accent)">APK_2</text>
+            <circle cx="78" cy="122" r="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.4" />
+            <text x="18" y="126">APK_3</text>
+        </g>
+        <g font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="var(--ink)">
+            <rect x="213" y="19" width="18" height="18" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.3" />
+            <text x="239" y="32">INTERNET</text>
+            <rect x="213" y="53" width="18" height="18" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.6" />
+            <text x="239" y="66">READ_SMS</text>
+            <rect x="213" y="87" width="18" height="18" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.6" />
+            <text x="239" y="100">BOOT_COMP</text>
+            <rect x="213" y="119" width="18" height="18" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.3" />
+            <text x="239" y="132">CAMERA</text>
+        </g>
+    </svg>
+    <figcaption class="diagram-caption">
+        {% if lang == 'en' %}
+        Fig. 1 — Bipartite App ↔ Permission graph topology (11,035 APKs, 111 filtered permissions).
+        {% else %}
+        Şekil 1 — Bipartite Uygulama ↔ İzin graf topolojisi (11.035 APK, 111 filtrelenmiş izin).
+        {% endif %}
+    </figcaption>
+</figure>
+{% elif diagram_type == 'gnn_benchmark' %}
+<figure class="diagram-figure">
+    <svg viewBox="0 0 380 128" width="100%" role="img" aria-label="GNN Model Accuracy Comparison">
+        <rect x="1" y="1" width="378" height="126" rx="4" fill="var(--bg-subtle)" stroke="var(--rule)" />
+        <g font-family="ui-monospace, Consolas, monospace" font-size="11.5">
+            <text x="14" y="31" fill="var(--ink)">GCN</text>
+            <rect x="92" y="18" width="218" height="17" fill="var(--rule)" />
+            <rect x="92" y="18" width="185" height="17" fill="var(--ink-muted)" />
+            <text x="318" y="31" fill="var(--ink-muted)">96.4%</text>
+
+            <text x="14" y="57" fill="var(--ink)">GAT</text>
+            <rect x="92" y="44" width="218" height="17" fill="var(--rule)" />
+            <rect x="92" y="44" width="196" height="17" fill="var(--ink-muted)" />
+            <text x="318" y="57" fill="var(--ink-muted)">97.0%</text>
+
+            <text x="14" y="83" fill="var(--ink)">GIN</text>
+            <rect x="92" y="70" width="218" height="17" fill="var(--rule)" />
+            <rect x="92" y="70" width="206" height="17" fill="var(--ink-soft)" />
+            <text x="318" y="83" fill="var(--ink-soft)">97.5%</text>
+
+            <text x="14" y="109" fill="var(--accent)" font-weight="700">GraphSAGE</text>
+            <rect x="92" y="96" width="218" height="17" fill="var(--rule)" />
+            <rect x="92" y="96" width="214" height="17" fill="var(--accent)" />
+            <text x="318" y="109" fill="var(--accent)" font-weight="700">97.8%</text>
+        </g>
+    </svg>
+    <figcaption class="diagram-caption">
+        {% if lang == 'en' %}
+        Fig. 2 — Test accuracy comparison across PyTorch Geometric architectures.
+        {% else %}
+        Şekil 2 — PyTorch Geometric mimarileri test doğruluk kıyaslaması.
+        {% endif %}
+    </figcaption>
+</figure>
+{% elif diagram_type == 'opencv_pipeline' %}
+<figure class="diagram-figure">
+    <svg viewBox="0 0 360 116" width="100%" role="img" aria-label="OpenCV Event Pipeline">
+        <rect x="1" y="1" width="358" height="114" rx="4" fill="var(--bg-subtle)" stroke="var(--rule)" />
+        <g font-family="ui-monospace, Consolas, monospace" font-size="11" fill="var(--ink)" text-anchor="middle">
+            <rect x="16" y="36" width="70" height="42" rx="3" fill="var(--bg)" stroke="var(--ink)" />
+            <text x="51" y="61">Camera</text>
+            <line x1="86" y1="57" x2="104" y2="57" stroke="var(--ink-muted)" stroke-width="1.5" />
+
+            <rect x="104" y="36" width="76" height="42" rx="3" fill="var(--bg)" stroke="var(--ink)" />
+            <text x="142" y="61">Gray + Blur</text>
+            <line x1="180" y1="57" x2="198" y2="57" stroke="var(--ink-muted)" stroke-width="1.5" />
+
+            <rect x="198" y="36" width="68" height="42" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5" />
+            <text x="232" y="61" fill="var(--accent)">Cascade</text>
+            <line x1="266" y1="57" x2="284" y2="57" stroke="var(--ink-muted)" stroke-width="1.5" />
+
+            <rect x="284" y="36" width="60" height="42" rx="3" fill="var(--bg)" stroke="var(--ink)" />
+            <text x="314" y="61">SQLite</text>
+        </g>
+    </svg>
+    <figcaption class="diagram-caption">
+        {% if lang == 'en' %}
+        Fig. — Real-time frame filtering with event-only SQLite persistence.
+        {% else %}
+        Şekil — Gerçek zamanlı kare filtreleme ve olay bazlı SQLite kaydı.
+        {% endif %}
+    </figcaption>
+</figure>
+{% endif %}

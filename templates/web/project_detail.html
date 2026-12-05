@@ -1,0 +1,81 @@
+{% extends 'web/base.html' %}
+{% load editorial_tags %}
+
+{% block title %}{% tr project 'title' lang %} — {{ SITE_OWNER }}{% endblock %}
+{% block meta_description %}{% tr project 'summary' lang %}{% endblock %}
+
+{% block content %}
+<article>
+    <div class="breadcrumb">
+        <a href="{% if lang == 'en' %}{% url 'web:project_list_en' %}{% else %}{% url 'web:project_list_tr' %}{% endif %}">
+            {{ ui.nav_work }}
+        </a>
+        <span> / {{ project.year }}</span>
+    </div>
+
+    <p class="hero-kicker">{% tr project 'tag' lang %} · {{ ui.case_study_label }}</p>
+    <h1 class="page-title">{% tr project 'title' lang %}</h1>
+    <p class="page-intro">{% tr project 'summary' lang %}</p>
+
+    {% if project.github_url or project.live_url %}
+    <div class="detail-actions">
+        {% if project.github_url %}
+        <a class="btn-editorial" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">
+            {{ ui.repo_link }}
+        </a>
+        {% endif %}
+        {% if project.live_url %}
+        <a class="btn-editorial btn-editorial-ghost" href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">
+            {{ ui.demo_link }}
+        </a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% metrics_for project lang as proj_metrics %}
+    {% if proj_metrics %}
+    <div class="metrics-grid">
+        {% for label, value in proj_metrics %}
+        <div>
+            <div class="metric-item-label">{{ label }}</div>
+            <div class="metric-item-value">{{ value }}</div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if project.diagram_type != 'none' %}
+    <div style="margin: 1.75rem 0;">
+        {% include 'web/includes/diagrams.html' with diagram_type=project.diagram_type lang=lang %}
+    </div>
+    {% elif project.cover_image %}
+    <div style="margin: 1.75rem 0;">
+        <img src="{{ project.cover_image.url }}" alt="{% tr project 'title' lang %}">
+    </div>
+    {% endif %}
+
+    <div class="prose" style="margin-top: 1.75rem;">
+        {% tr project 'body' lang as body_md %}
+        {% render_md body_md %}
+    </div>
+
+    {% with techs=project.get_technologies %}
+    {% if techs %}
+    <div class="tech-line">
+        <span class="tech-line-label">{{ ui.tech_heading }}</span>
+        <ul class="tech-list">
+            {% for tech in techs %}
+                <li>{{ tech }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <div style="margin-top: 2.25rem;">
+        <a class="inline-action" href="{% if lang == 'en' %}{% url 'web:project_list_en' %}{% else %}{% url 'web:project_list_tr' %}{% endif %}">
+            {{ ui.back_to_projects }}
+        </a>
+    </div>
+</article>
+{% endblock %}

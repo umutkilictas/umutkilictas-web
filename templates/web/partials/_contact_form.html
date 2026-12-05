@@ -1,0 +1,65 @@
+{% if messages %}
+    {% for msg in messages %}
+        <div class="notice notice-success" role="status">{{ msg }}</div>
+    {% endfor %}
+{% endif %}
+
+{% if form_success %}
+    <div class="notice notice-success" role="status">{{ form_success }}</div>
+{% endif %}
+
+{% if form.errors %}
+    <div class="notice notice-error" role="alert">{{ ui.form_error }}</div>
+{% endif %}
+
+<form
+    method="post"
+    action="{% if lang == 'en' %}{% url 'web:contact_en' %}{% else %}{% url 'web:contact_tr' %}{% endif %}"
+    hx-post="{% if lang == 'en' %}{% url 'web:contact_en' %}{% else %}{% url 'web:contact_tr' %}{% endif %}"
+    hx-target="#contact-form-region"
+    hx-swap="innerHTML"
+    class="form-stack"
+    novalidate
+>
+    {% csrf_token %}
+
+    <div class="honeypot-field" aria-hidden="true">
+        {{ form.website }}
+    </div>
+
+    <div class="field-group">
+        <label class="field-label" for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+        {{ form.name }}
+        {% for err in form.name.errors %}
+            <p class="field-error">{{ err }}</p>
+        {% endfor %}
+    </div>
+
+    <div class="field-group">
+        <label class="field-label" for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+        {{ form.email }}
+        {% for err in form.email.errors %}
+            <p class="field-error">{{ err }}</p>
+        {% endfor %}
+    </div>
+
+    <div class="field-group">
+        <label class="field-label" for="{{ form.subject.id_for_label }}">{{ form.subject.label }}</label>
+        {{ form.subject }}
+        {% for err in form.subject.errors %}
+            <p class="field-error">{{ err }}</p>
+        {% endfor %}
+    </div>
+
+    <div class="field-group">
+        <label class="field-label" for="{{ form.message.id_for_label }}">{{ form.message.label }}</label>
+        {{ form.message }}
+        {% for err in form.message.errors %}
+            <p class="field-error">{{ err }}</p>
+        {% endfor %}
+    </div>
+
+    <div>
+        <button type="submit" class="btn-editorial">{{ ui.form_submit }}</button>
+    </div>
+</form>

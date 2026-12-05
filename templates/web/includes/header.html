@@ -1,0 +1,65 @@
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="{% if lang == 'en' %}{% url 'web:home_en' %}{% else %}{% url 'web:home_tr' %}{% endif %}">
+            <span class="brand-mark">u<span class="brand-dot">.</span></span>
+            <span>{{ SITE_OWNER }}</span>
+        </a>
+
+        <div class="header-controls">
+            <button
+                type="button"
+                id="menuToggle"
+                class="menu-toggle"
+                aria-expanded="false"
+                aria-controls="siteNav"
+            >
+                {{ ui.nav_menu_label }}
+            </button>
+
+            <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+                <a class="nav-link {% if active_nav == 'work' %}is-active{% endif %}"
+                   href="{% if lang == 'en' %}{% url 'web:project_list_en' %}{% else %}{% url 'web:project_list_tr' %}{% endif %}">
+                    {{ ui.nav_work }}
+                </a>
+                <a class="nav-link {% if active_nav == 'notes' %}is-active{% endif %}"
+                   href="{% if lang == 'en' %}{% url 'web:note_list_en' %}{% else %}{% url 'web:note_list_tr' %}{% endif %}">
+                    {{ ui.nav_notes }}
+                </a>
+                <a class="nav-link {% if active_nav == 'experience' %}is-active{% endif %}"
+                   href="{% if lang == 'en' %}{% url 'web:experience_en' %}{% else %}{% url 'web:experience_tr' %}{% endif %}">
+                    {{ ui.nav_experience }}
+                </a>
+                <a class="nav-link {% if active_nav == 'certificates' %}is-active{% endif %}"
+                   href="{% if lang == 'en' %}{% url 'web:certificates_en' %}{% else %}{% url 'web:certificates_tr' %}{% endif %}">
+                    {{ ui.nav_certificates }}
+                </a>
+                <a class="nav-link {% if active_nav == 'contact' %}is-active{% endif %}"
+                   href="{% if lang == 'en' %}{% url 'web:contact_en' %}{% else %}{% url 'web:contact_tr' %}{% endif %}">
+                    {{ ui.nav_contact }}
+                </a>
+
+                <div class="utility-group">
+                    <a
+                        class="utility-btn"
+                        href="{{ lang_switch_url }}"
+                        hreflang="{{ alt_lang }}"
+                        title="{{ ui.lang_switch_title }}"
+                    >
+                        {{ ui.lang_switch_label }}
+                    </a>
+                    <button
+                        type="button"
+                        id="themeToggle"
+                        class="utility-btn"
+                        aria-pressed="false"
+                        data-label-dark="{{ ui.theme_to_dark }}"
+                        data-label-light="{{ ui.theme_to_light }}"
+                        title="{{ ui.theme_to_dark }}"
+                    >
+                        <span data-theme-text>☾</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </div>
+</header>
