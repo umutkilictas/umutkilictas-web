@@ -1,3 +1,5 @@
+import logging
+
 from django.conf import settings
 from django.contrib import messages
 from django.core.mail import EmailMessage
@@ -8,6 +10,8 @@ from django.urls import reverse
 from .forms import ContactForm
 from .i18n import build_lang_switch_url, get_ui
 from .models import Certificate, Education, Experience, Note, Project, SiteProfile
+
+logger = logging.getLogger(__name__)
 
 
 def _is_htmx(request) -> bool:
@@ -137,7 +141,10 @@ def certificates_view(request, lang: str = 'tr'):
 
 
 def _send_contact_notification(contact_msg) -> None:
-    recipient_email = getattr(settings, 'PORTFOLIO_EMAIL', 'iletisim@umutkilictas.tr')
+    recipient_email = (
+        getattr(settings, 'CONTACT_NOTIFY_EMAIL', None)
+        or getattr(settings, 'PORTFOLIO_EMAIL', 'iletisim@umutkilictas.tr')
+    )
     if not recipient_email:
         return
     try:
@@ -157,9 +164,9 @@ def _send_contact_notification(contact_msg) -> None:
             to=[recipient_email],
             reply_to=[contact_msg.email],
         )
-        email.send(fail_silently=True)
+        email.send(fail_silently=False)
     except Exception:
-        pass
+        logger.exception('Contact form email delivery failed')
 
 
 def contact_view(request, lang: str = 'tr'):
@@ -170,7 +177,7 @@ def contact_view(request, lang: str = 'tr'):
     if request.method == 'POST':
         form = ContactForm(request.POST, lang=lang)
         if form.is_valid():
-            if form.cleaned_data.get('website'):
+            if form.cleaned_data.get('hp_url'):
                 submitted_success = True
             else:
                 contact_msg = form.save(commit=False)

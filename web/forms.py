@@ -7,14 +7,15 @@ from .models import ContactMessage
 class ContactForm(forms.ModelForm):
     """
     Bilingual contact form without Bootstrap classes.
-    Uses a hidden 'website' honeypot field to silently discard spam bots.
+    Uses a hidden 'hp_url' honeypot field to silently discard spam bots
+    while avoiding browser autofill collisions with common field names.
     """
 
-    website = forms.CharField(
+    hp_url = forms.CharField(
         required=False,
         widget=forms.TextInput(attrs={
             'tabindex': '-1',
-            'autocomplete': 'off',
+            'autocomplete': 'new-password',
             'aria-hidden': 'true',
         }),
     )

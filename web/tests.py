@@ -1,6 +1,7 @@
 from datetime import date
 
-from django.test import TestCase
+from django.core import mail
+from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from web.i18n import build_lang_switch_url
@@ -176,6 +177,11 @@ class EditorialSiteTests(TestCase):
         self.assertNotContains(note_partial, '<!DOCTYPE html>')
         self.assertContains(note_partial, self.pub_note.title_en)
 
+    @override_settings(
+        CONTACT_NOTIFY_EMAIL='notify@example.com',
+        PORTFOLIO_EMAIL='iletisim@umutkilictas.tr',
+        DEFAULT_FROM_EMAIL='iletisim@umutkilictas.tr',
+    )
     def test_contact_form_classic_htmx_and_honeypot(self):
         resp = self.client.post(
             reverse('web:contact_tr'),
@@ -184,12 +190,15 @@ class EditorialSiteTests(TestCase):
                 'email': 'ali@example.com',
                 'subject': 'Proje',
                 'message': 'Merhaba Umut.',
-                'website': '',
+                'hp_url': '',
             },
             follow=True,
         )
         self.assertEqual(resp.status_code, 200)
         self.assertEqual(ContactMessage.objects.count(), 1)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ['notify@example.com'])
+        self.assertEqual(mail.outbox[0].reply_to, ['ali@example.com'])
 
         htmx_resp = self.client.post(
             reverse('web:contact_en'),
@@ -198,7 +207,7 @@ class EditorialSiteTests(TestCase):
                 'email': 'jane@example.com',
                 'subject': 'Hello',
                 'message': 'Nice portfolio.',
-                'website': '',
+                'hp_url': '',
             },
             HTTP_HX_REQUEST='true',
         )
@@ -206,6 +215,7 @@ class EditorialSiteTests(TestCase):
         self.assertNotContains(htmx_resp, '<!DOCTYPE html>')
         self.assertEqual(ContactMessage.objects.count(), 2)
         self.assertEqual(ContactMessage.objects.first().lang, 'en')
+        self.assertEqual(len(mail.outbox), 2)
 
         self.client.post(
             reverse('web:contact_tr'),
@@ -214,10 +224,11 @@ class EditorialSiteTests(TestCase):
                 'email': 'bot@spam.invalid',
                 'subject': 'Buy now',
                 'message': 'Spam',
-                'website': 'http://spam.invalid',
+                'hp_url': 'http://spam.invalid',
             },
         )
         self.assertEqual(ContactMessage.objects.count(), 2)
+        self.assertEqual(len(mail.outbox), 2)
 
     def test_admin_login_accessible(self):
         self.assertEqual(self.client.get('/admin/login/').status_code, 200)

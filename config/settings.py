@@ -96,6 +96,7 @@ PORTFOLIO_OWNER = 'Umut Kılıçtaş'
 PORTFOLIO_GITHUB_URL = 'https://github.com/umutkilictas'
 PORTFOLIO_LINKEDIN_URL = 'https://linkedin.com/in/umut-kilictas'
 PORTFOLIO_EMAIL = os.getenv('CONTACT_EMAIL') or 'iletisim@umutkilictas.tr'
+CONTACT_NOTIFY_EMAIL = os.getenv('CONTACT_NOTIFY_EMAIL') or PORTFOLIO_EMAIL
 
 # E-posta Bildirimleri
 DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL') or PORTFOLIO_EMAIL
@@ -109,6 +110,7 @@ else:
     EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
     EMAIL_USE_TLS = os.getenv('EMAIL_USE_TLS', 'False').lower() in ('true', '1', 't', 'yes')
     EMAIL_USE_SSL = os.getenv('EMAIL_USE_SSL', 'False').lower() in ('true', '1', 't', 'yes')
+    EMAIL_TIMEOUT = int(os.getenv('EMAIL_TIMEOUT', '10'))
 
 # Production Güvenlik Başlıkları (DEBUG=False ve test dışındayken aktif)
 if not DEBUG and not IS_TESTING:
